@@ -54,7 +54,7 @@ streamlit run app.py
 
 ## Dosya Yapısı
 ```
- cimri-fiyat-analiz
+ Web_Scraping
 ┣  main.py # Scraper (veri çekici)
 ┣  app.py # Streamlit uygulaması
 ┣  urun_listesi.csv # Kaydedilen ürün verileri
