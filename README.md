@@ -1,65 +1,85 @@
-# Cimri Fiyat Karşılaştırma Uygulaması
+# 📊 Cimri Price Analysis Dashboard
 
-Bu proje, **Cimri.com** sitesinden belirli kategorilerdeki ürünleri çekip fiyat analizini yapar.  
-Toplanan veriler bir CSV dosyasında saklanır ve **Streamlit** arayüzü ile görsel olarak kullanıcıya sunulur.
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Plotly](https://img.shields.io/badge/Plotly-Interactive_Charts-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/python/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
----
+This project scrapes product data from specific categories on Cimri.com and performs price analysis on it.
+The collected data is stored in a CSV file and presented visually to the user through a Streamlit dashboard.
 
-## Özellikler
--  **Otomatik Web Scraping:** Cimri’den dizüstü bilgisayar, televizyon ve cep telefonu verilerini toplar.  
--  **Veri Kaydetme:** Veriler `urun_listesi.csv` dosyasına kaydedilir.  
--  **Streamlit Dashboard:** Fiyat grafikleri, satıcı karşılaştırması ve anomali tespiti yapılır.  
--  **Anomali Tespiti:** Z-Score yöntemiyle aşırı düşük veya yüksek fiyatları işaretler.  
--  **Excel Dışa Aktarma:** Analiz sonuçlarını Excel olarak indirebilirsiniz.
+## 📑 Table of Contents
 
----
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Dashboard Tabs](#-dashboard-tabs)
+- [Project Structure](#-project-structure)
+- [Author](#-author)
 
-##  Kullanılan Teknolojiler
-- **Python 3.9+**
-- **BeautifulSoup4** – Web scraping için  
-- **Pandas / NumPy** – Veri işleme  
-- **Plotly Express** – Etkileşimli grafikler  
-- **Streamlit** – Web arayüzü  
-- **Requests** – HTTP istekleri  
+## ✨ Features
 
----
+- **Automated web scraping:** Collects data for laptops, TVs, and mobile phones from Cimri.
+- **Data persistence:** Data is saved to `product_list.csv`.
+- **Streamlit dashboard:** Price charts, seller comparison, and anomaly detection.
+- **Anomaly detection:** Flags unusually low or high prices using the Z-Score method.
+- **Excel export:** Download the analysis results as an Excel file.
 
-## Kurulum ve Çalıştırma
+## 🛠 Tech Stack
 
-### 1. Gerekli kütüphaneleri yükle:
+| Technology | Purpose |
+|---|---|
+| **Python 3.9+** | Core language |
+| **BeautifulSoup4** | Web scraping |
+| **Pandas / NumPy** | Data processing |
+| **Plotly Express** | Interactive charts |
+| **Streamlit** | Web interface |
+| **Requests** | HTTP requests |
+
+## 🚀 Getting Started
+
+1. Install the required libraries:
+
 ```bash
 pip install -r requirements.txt
 ```
-veya
+
+or
+
 ```bash
 pip install streamlit pandas plotly beautifulsoup4 requests numpy
 ```
 
-### 2. Verileri çek:
+2. Scrape the data:
+
 ```bash
 python main.py
 ```
 
-### 3. Uygulamayı başlat:
+3. Launch the app:
+
 ```bash
 streamlit run app.py
 ```
 
-| Sekme               | Açıklama                                            |
-| ------------------- | --------------------------------------------------- |
-| **Fiyat Analizi**   | Ürünün tarihsel fiyat değişimini grafikle gösterir. |
-| **Satıcı Rekabeti** | Satıcıların fiyat politikalarını karşılaştırır.     |
-| **Anomali Tespiti** | Aşırı fiyat farklılıklarını tespit eder.            |
+## 📑 Dashboard Tabs
 
+| Tab | Description |
+|---|---|
+| **Price Analysis** | Displays the historical price trend of a product on a chart |
+| **Seller Competition** | Compares the pricing strategies of different sellers |
+| **Anomaly Detection** | Detects unusually large price discrepancies |
 
-## Dosya Yapısı
+## 📂 Project Structure
+
 ```
- Web_Scraping
-┣  main.py # Scraper (veri çekici)
-┣  app.py # Streamlit uygulaması
-┣  urun_listesi.csv # Kaydedilen ürün verileri
-┗  README.md
+cimri-price-analysis-dashboard/
+├── main.py              → Scraper (data collector)
+├── app.py               → Streamlit application
+├── product_list.csv     → Saved product data
+└── README.md
 ```
 
- Developer: Sedanur Peker
+## 👤 Author
 
+**Sedanur Peker**
