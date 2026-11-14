@@ -1,4 +1,4 @@
-# 📊 Cimri Price Analysis Dashboard
+#  Cimri Price Analysis Dashboard
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
@@ -8,7 +8,7 @@
 This project scrapes product data from specific categories on Cimri.com and performs price analysis on it.
 The collected data is stored in a CSV file and presented visually to the user through a Streamlit dashboard.
 
-## 📑 Table of Contents
+##  Table of Contents
 
 - [Features](#-features)
 - [Tech Stack](#-tech-stack)
@@ -17,7 +17,7 @@ The collected data is stored in a CSV file and presented visually to the user th
 - [Project Structure](#-project-structure)
 - [Author](#-author)
 
-## ✨ Features
+##  Features
 
 - **Automated web scraping:** Collects data for laptops, TVs, and mobile phones from Cimri.
 - **Data persistence:** Data is saved to `product_list.csv`.
@@ -25,7 +25,7 @@ The collected data is stored in a CSV file and presented visually to the user th
 - **Anomaly detection:** Flags unusually low or high prices using the Z-Score method.
 - **Excel export:** Download the analysis results as an Excel file.
 
-## 🛠 Tech Stack
+##  Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -36,7 +36,7 @@ The collected data is stored in a CSV file and presented visually to the user th
 | **Streamlit** | Web interface |
 | **Requests** | HTTP requests |
 
-## 🚀 Getting Started
+##  Getting Started
 
 1. Install the required libraries:
 
@@ -62,7 +62,7 @@ python main.py
 streamlit run app.py
 ```
 
-## 📑 Dashboard Tabs
+##  Dashboard Tabs
 
 | Tab | Description |
 |---|---|
@@ -70,7 +70,7 @@ streamlit run app.py
 | **Seller Competition** | Compares the pricing strategies of different sellers |
 | **Anomaly Detection** | Detects unusually large price discrepancies |
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 cimri-price-analysis-dashboard/
