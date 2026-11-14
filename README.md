@@ -80,6 +80,6 @@ cimri-price-analysis-dashboard/
 └── README.md
 ```
 
-## 👤 Author
+##  Author
 
 **Sedanur Peker**
