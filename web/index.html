@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hal Takvimi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span>İzmir Sebze ve Meyve Hali</span>
+    <button id="mode" type="button">Karanlık mod</button>
+  </header>
+
+  <main>
+    <section class="title">
+      <div>
+        <h1>Hal Takvimi</h1>
+        <p>Hangi ürün hangi ayda ucuz?</p>
+        <p id="day"></p>
+      </div>
+      <img src="vegetables.svg" alt="">
+    </section>
+
+    <div class="lists">
+      <section>
+        <h2>Bu ay genelde ucuz olanlar</h2>
+        <ul id="cheap"></ul>
+      </section>
+      <section class="red">
+        <h2>Son dört haftada en çok artanlar</h2>
+        <ul id="rising"></ul>
+      </section>
+    </div>
+
+    <h2 class="big">Fiyat takvimi</h2>
+    <p class="soft">Her ayın fiyatı, ürünün yıl ortalamasına göre.</p>
+
+    <form id="filters">
+      <label><input type="radio" name="category" value="" checked> Tümü</label>
+      <label><input type="radio" name="category" value="Sebze"> Sebze</label>
+      <label><input type="radio" name="category" value="Meyve"> Meyve</label>
+      <label><input type="radio" name="category" value="Yeşillik"> Yeşillik</label>
+      <input name="search" type="search" placeholder="Ürün ara" aria-label="Ürün ara">
+    </form>
+
+    <div class="legend">
+      <span><i class="tile" data-level="1"></i> Çok ucuz</span>
+      <span><i class="tile" data-level="2"></i> Ucuz</span>
+      <span><i class="tile" data-level="3"></i> Ortalama</span>
+      <span><i class="tile" data-level="4"></i> Pahalı</span>
+      <span><i class="tile" data-level="5"></i> Çok pahalı</span>
+      <span><i class="tile"></i> Satılmıyor</span>
+      <span id="status" role="status">Fiyatlar yükleniyor...</span>
+    </div>
+    <div class="table">
+      <table id="calendar">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    Toptan fiyatlardır, market fiyatı daha yüksektir.
+    Veri: <a href="https://acikveri.bizizmir.com/tr/dataset/sebze-ve-meyve-hal-fiyatlari">İzmir Büyükşehir Belediyesi</a>, CC BY 4.0.
+    <a href="https://github.com/sedanurpeker/izmir-market-prices">Kaynak kod</a>
+  </footer>
+
+  <dialog id="details" aria-labelledby="name">
+    <button id="close" type="button">Kapat</button>
+    <p id="category"></p>
+    <h2 id="name" class="big"></h2>
+    <p id="price"></p>
+    <p id="range" class="soft"></p>
+    <p id="season" class="soft"></p>
+    <dl id="earlier" class="boxes"></dl>
+
+    <h3>Fiyat geçmişi</h3>
+    <form id="period">
+      <label><input type="radio" name="weeks" value="52"> Son 1 yıl</label>
+      <label><input type="radio" name="weeks" value="260" checked> Son 5 yıl</label>
+      <label><input type="radio" name="weeks" value="5000"> Tümü</label>
+      <span id="point" class="soft"></span>
+    </form>
+    <svg id="chart" viewBox="0 0 700 250" role="img" aria-label="Haftalık ortalama fiyat grafiği"></svg>
+
+    <section id="outlook" class="red">
+      <h3>Dört hafta sonrası için görünüm</h3>
+      <p><strong id="expected"></strong>, <span id="expected-range"></span></p>
+      <p class="soft">Geçmiş yılların mevsimine dayanır, kesin tahmin değildir.</p>
+    </section>
+
+    <h3>Yıllık ortalama fiyatlar</h3>
+    <dl id="years" class="boxes"></dl>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
