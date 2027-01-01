@@ -1,0 +1,155 @@
+/* Both fonts are in the folder, so the page also works without internet.
+   The "latin-ext" files have the Turkish letters ğ, ş and İ. */
+@font-face { font-family: Fraunces; font-weight: 100 900; src: url(fonts/fraunces-latin-ext.woff2); unicode-range: U+100-2BA; }
+@font-face { font-family: Fraunces; font-weight: 100 900; src: url(fonts/fraunces-latin.woff2); unicode-range: U+0-FF, U+131; }
+@font-face { font-family: Manrope; font-weight: 200 800; src: url(fonts/manrope-latin-ext.woff2); unicode-range: U+100-2BA; }
+@font-face { font-family: Manrope; font-weight: 200 800; src: url(fonts/manrope-latin.woff2); unicode-range: U+0-FF, U+131, U+2000-206F, U+2212; }
+
+:root {
+  --page: #faf7fa;
+  --paper: #ffffff;
+  --text: #301b32;
+  --soft: #66566a;
+  --line: #e5dbe7;
+  --plum: #5b2c59;
+  --title: #422140;
+  --light: #f2e9f4;
+  --red: #8b3d4b;
+  --red-light: #f9ebed;
+  /* From cheap to expensive */
+  --level-1: #a67cc4;
+  --level-2: #dac4ea;
+  --level-3: #e6e0e8;
+  --level-4: #f3beb4;
+  --level-5: #d98474;
+}
+
+:root.dark {
+  --page: #1c151f;
+  --paper: #251c29;
+  --text: #faedf8;
+  --soft: #cdb6cc;
+  --line: #49364b;
+  --plum: #ebc3ed;
+  --title: #492546;
+  --light: #35263b;
+  --red: #f4b7c2;
+  --red-light: #422a37;
+  --level-1: #b083d2;
+  --level-2: #6f4f80;
+  --level-3: #51455a;
+  --level-4: #925b58;
+  --level-5: #e0917f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body { background: var(--page); color: var(--text); font: 500 15px/1.5 Manrope, "Segoe UI", sans-serif; margin: 0; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h2, h3 { font-size: 16px; font-weight: 800; }
+h1, .big { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+h1 { font-size: clamp(46px, 7vw, 84px); }
+.big { font-size: 40px; }
+a { color: var(--plum); }
+strong { font-weight: 800; }
+.soft { color: var(--soft); }
+
+header, main, footer { margin: 0 auto; max-width: 1240px; padding: 0 24px; }
+header { align-items: center; color: var(--plum); display: flex; font-weight: 800; justify-content: space-between; min-height: 64px; }
+button, form label, input[type="search"] {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 7px; color: var(--text); font: inherit; font-weight: 700; padding: 8px 14px;
+}
+button, form label { cursor: pointer; }
+:focus-visible, form label:has(:focus-visible) { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+/* Title. Its colours stay almost the same in dark mode. */
+.title { align-items: center; background: var(--title); border-radius: 13px; color: #fff5fc; display: flex; justify-content: space-between; padding: 18px 42px; }
+.title p { font-size: 17px; margin-top: 10px; }
+.title #day { border: 1px solid #a778a0; border-radius: 5px; display: inline-block; font-size: 14px; font-weight: 700; margin-top: 14px; padding: 5px 11px; }
+.title #day:empty { visibility: hidden; }
+.title img { height: 220px; min-width: 0; }
+
+/* Short lists */
+.lists { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin: 16px 0 30px; }
+.lists section { background: var(--light); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+.lists h2, .lists strong { color: var(--plum); }
+.lists ul { display: flex; flex-wrap: wrap; gap: 3px 16px; list-style: none; margin-top: 6px; }
+.lists .red, .red { background: var(--red-light); }
+.red h2, .red strong { color: var(--red); }
+
+/* Filters. The radio buttons look like normal buttons. */
+form { align-items: center; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+form label:has(:checked) { background: var(--plum); border-color: var(--plum); color: var(--paper); }
+form input[type="radio"] { appearance: none; margin: 0; position: absolute; }
+#filters input[type="search"] { font-weight: 500; margin-left: auto; width: 270px; }
+
+/* Calendar */
+.legend { color: var(--soft); display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; }
+.legend .tile { display: inline-block; height: 15px; vertical-align: -2px; width: 15px; }
+#status { margin-left: auto; }
+.tile { background: none; border: 1px dashed var(--line); border-radius: 5px; display: block; }
+.tile[data-level] { border: 0; }
+.tile[data-level="1"] { background: var(--level-1); }
+.tile[data-level="2"] { background: var(--level-2); }
+.tile[data-level="3"] { background: var(--level-3); }
+.tile[data-level="4"] { background: var(--level-4); }
+.tile[data-level="5"] { background: var(--level-5); }
+.table { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+#calendar th, #calendar td { border-top: 1px solid var(--line); height: 41px; padding: 0 4px; text-align: center; }
+#calendar th { background: var(--light); border-top: 0; color: var(--plum); font-weight: 800; }
+#calendar td.now { background: var(--page); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+#calendar th.now span { background: var(--plum); border-radius: 4px; color: var(--paper); padding: 3px 8px; }
+#calendar .tile { font-size: 13px; height: 26px; line-height: 26px; min-width: 46px; }
+#calendar tbody tr { cursor: pointer; }
+
+/* The number of a month is shown when the row is under the pointer or its button has the focus. */
+#calendar .tile { color: transparent; }
+#calendar tr:hover .tile, #calendar tr:focus-within .tile { color: var(--text); }
+.dark #calendar tr:is(:hover, :focus-within) .tile:is([data-level="1"], [data-level="5"]) { color: #1c151f; }
+
+#calendar .name { background: var(--paper); left: 0; min-width: 170px; padding-left: 14px; position: sticky; text-align: left; }
+#calendar th.name { background: var(--light); }
+#calendar .name button { background: none; border: 0; font-weight: 800; padding: 4px 0; text-align: left; width: 100%; }
+#calendar tr:hover .name { background: var(--light); }
+#calendar .amount { min-width: 130px; padding-right: 14px; text-align: right; white-space: nowrap; }
+#calendar .amount span { color: var(--soft); }
+footer { color: var(--soft); font-size: 14px; padding-bottom: 28px; padding-top: 18px; }
+
+/* Details */
+dialog { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; color: var(--text); max-height: calc(100% - 24px); max-width: 700px; padding: 24px; width: calc(100% - 24px); }
+dialog::backdrop { background: rgba(33, 16, 37, .6); }
+dialog h3 { margin-top: 18px; }
+#close { float: right; }
+#category { color: var(--plum); font-weight: 800; }
+#price { font-size: 23px; font-weight: 800; margin-top: 6px; }
+.boxes { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); margin-top: 12px; }
+.boxes div { background: var(--light); border-radius: 5px; padding: 8px 10px; }
+.boxes dt, .boxes span { color: var(--soft); }
+.boxes dd { font-weight: 800; }
+.boxes span { display: block; font-weight: 500; }
+#period { margin: 8px 0; }
+#point { margin-left: auto; }
+#outlook { border-radius: 7px; margin-top: 14px; padding: 12px 14px; }
+#outlook h3 { margin-top: 0; }
+
+#chart { display: block; width: 100%; }
+#chart .price-line { fill: none; stroke: var(--plum); stroke-linejoin: round; stroke-width: 2; }
+#chart .grid { stroke: var(--line); }
+#chart text { fill: var(--soft); font-size: 13px; }
+#chart circle { fill: var(--plum); }
+
+@media (max-width: 760px) {
+  header, main, footer { padding-left: 14px; padding-right: 14px; }
+  .title { overflow: hidden; padding: 20px 18px; position: relative; }
+  .title > div { position: relative; z-index: 1; }
+  .title img { height: 170px; opacity: .35; position: absolute; right: -110px; }
+  .lists { gap: 8px; grid-template-columns: 1fr; }
+  #filters label { flex: 1; padding: 8px 4px; text-align: center; }
+  #filters input[type="search"] { width: 100%; }
+  #calendar .name { min-width: 124px; padding-left: 10px; }
+  /* The chart is scaled down, so its text must be larger. */
+  #chart text { font-size: 22px; }
+  #chart .between { display: none; }
+}
